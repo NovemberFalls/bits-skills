@@ -1,0 +1,4 @@
+#!/bin/sh
+# The orch runtime, from wherever the plugin is installed.
+here=$(cd "$(dirname "$0")" && pwd)
+PYTHONPATH="$here/../tools${PYTHONPATH:+:$PYTHONPATH}" exec sh "$here/../hooks/py.sh" -m orch "$@"

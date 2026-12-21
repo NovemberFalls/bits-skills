@@ -1,0 +1,16 @@
+{
+  "description": "Clean gate: when a turn changed code, block the stop once with what the change left behind.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/py.sh\" \"${CLAUDE_PLUGIN_ROOT}/tools/clean/hooks/clean_gate.py\"",
+            "timeout": 150
+          }
+        ]
+      }
+    ]
+  }
+}

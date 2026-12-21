@@ -1,0 +1,10 @@
+{
+  "name": "bits",
+  "description": "Bits Orchestration: plan, build, verify and clean up with a runtime that owns the loop, plus an end-of-turn gate for leftover code and a wiki checker.",
+  "author": {
+    "name": "Bits, LLC",
+    "url": "https://boord-its.com"
+  },
+  "homepage": "https://boord-its.com/skills",
+  "version": "0.1.0"
+}
