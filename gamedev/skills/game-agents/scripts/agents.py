@@ -98,15 +98,20 @@ def main():
         running = live()
     except (RuntimeError, ValueError) as exc:
         sys.exit(f"cannot list live sessions, so nothing was started (it could start duplicates): {exc}")
+    lead = data["orchestrator"]["name"]
+    if lead not in running:
+        print(f"note: the lead is not running, so agents cannot report. Start it with `claude --name {lead}`")
     failed = False
     for row in data["agents"]:
         rid, name = row["id"], row["session_name"]
         session = running.get(name)
         if args.command == "status":
             state = (session.get("status") or session.get("state") or "live") if session else "not live"
+            if state == "blocked":
+                state += f": waiting for you, run `claude attach {session['id']}`"
             print(f"{rid:<12} {name:<18} {row['spawn']:<10} {state}")
         elif rid not in only if only else row["spawn"] != "up":
-            print(f"skip   {rid}")
+            print(f"skip   {rid} ({'not in --only' if only else row['spawn']})")
         elif session:
             print(f"live   {rid} as {name}")
         elif args.dry_run:
@@ -114,7 +119,7 @@ def main():
         else:
             try:
                 out = claude("--bg", "--name", name, "--model", row["model"], "--effort", row["effort"],
-                             PROMPT.format(id=rid, lead=data["orchestrator"]["name"]))
+                             PROMPT.format(id=rid, lead=lead))
                 print(f"start  {rid} as {name}: {out.strip()}")
             except RuntimeError as exc:
                 failed = True
