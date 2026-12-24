@@ -1,0 +1,6 @@
+{
+  "name": "gamedev",
+  "version": "0.1.0",
+  "description": "Game development: a standing team of AI agents (docs, QA, systems, design, world, art, VFX, audio and more) with work orders, hand-offs and a lead.",
+  "author": { "name": "Bits, LLC" }
+}

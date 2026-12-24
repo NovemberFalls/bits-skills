@@ -18,7 +18,7 @@ import pathlib
 import re
 import sys
 
-from . import ledger, orch
+from . import ledger, local, orch
 
 
 # ---------------------------------------------------------------- draft
@@ -112,7 +112,7 @@ def _counts(spec: dict, nodes: list, repo: str) -> dict:
             "pressure": bool(spec.get("pressure"))}
 
 
-def _lane(n: dict, mode: str) -> tuple:
+def _lane(n: dict, mode: str, use_local: bool = False) -> tuple:
     """(lane, why)"""
     if n.get("review"):
         return "sonnet", "read-only review"
@@ -121,6 +121,9 @@ def _lane(n: dict, mode: str) -> tuple:
     if n.get("diffable") and n.get("blocks"):
         return "apply", "exact text swaps, no model"
     if mode == "SWARM" or n.get("delegate"):
+        if (use_local and not n.get("sensitive") and (local.config().get("admit") or {}).get(n["risk"])
+                and (n["risk"] != "critical" or n.get("sensitive") is False)):
+            return "local", "a solid check and not sensitive: the local lane" + (", delegated" if mode == "SOLO" else "")
         lane = _MODEL_BY_RISK[n["risk"]]
         why = _WHY_BY_LANE_RISK[lane]
         if mode == "SOLO":
@@ -137,7 +140,7 @@ def draft(spec: dict, repo: str) -> dict:
     sv = orch.scale_verdict(counts, real)
     mode = sv["verdict"]
 
-    lane_of = {n["id"]: _lane(n, mode) for n in nodes}
+    lane_of = {n["id"]: _lane(n, mode, bool(spec.get("local"))) for n in nodes}
 
     # workers (rule 5)
     groups: list = []          # [{"key", "nodes": [node]}] in first-node order, non-review

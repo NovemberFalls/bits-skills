@@ -1,0 +1,17 @@
+{
+  "orchestrator": { "name": "GAME-Lead" },
+  "agents": [
+    {"id": "DOCS", "session_name": "GAME-Docs", "model": "sonnet", "effort": "medium", "spawn": "up"},
+    {"id": "QA", "session_name": "GAME-QA", "model": "sonnet", "effort": "medium", "spawn": "up"},
+    {"id": "SYSTEMS", "session_name": "GAME-Systems", "model": "opus", "effort": "medium", "spawn": "up"},
+    {"id": "DESIGN", "session_name": "GAME-Design", "model": "opus", "effort": "high", "spawn": "on_demand"},
+    {"id": "WORLD", "session_name": "GAME-World", "model": "opus", "effort": "medium", "spawn": "on_demand"},
+    {"id": "ART", "session_name": "GAME-Art", "model": "opus", "effort": "medium", "spawn": "on_demand"},
+    {"id": "CHARACTERS", "session_name": "GAME-Characters", "model": "opus", "effort": "medium", "spawn": "on_demand"},
+    {"id": "VFX", "session_name": "GAME-VFX", "model": "opus", "effort": "medium", "spawn": "on_demand"},
+    {"id": "SFX", "session_name": "GAME-SFX", "model": "sonnet", "effort": "medium", "spawn": "on_demand"},
+    {"id": "ITEMS", "session_name": "GAME-Items", "model": "sonnet", "effort": "medium", "spawn": "on_demand"},
+    {"id": "NPC", "session_name": "GAME-NPC", "model": "sonnet", "effort": "medium", "spawn": "on_demand"},
+    {"id": "NEWS", "session_name": "GAME-News", "model": "sonnet", "effort": "medium", "spawn": "on_demand"}
+  ]
+}

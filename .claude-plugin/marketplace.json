@@ -1,6 +1,6 @@
 {
   "name": "bits-skills",
-  "description": "The bits plugin for Claude Code, from Bits, LLC.",
+  "description": "The bits and gamedev plugins for Claude Code, from Bits, LLC.",
   "owner": {
     "name": "Bits, LLC",
     "url": "https://boord-its.com"
@@ -10,6 +10,11 @@
       "name": "bits",
       "source": "./",
       "description": "Bits Orchestration: plan, build, verify and clean up with a runtime that owns the loop, plus an end-of-turn gate for leftover code and a wiki checker."
+    },
+    {
+      "name": "gamedev",
+      "source": "./gamedev",
+      "description": "Game development: a standing team of AI agents (docs, QA, systems, design, world, art, VFX, audio and more) with work orders, hand-offs and a lead."
     }
   ]
 }

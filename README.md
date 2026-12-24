@@ -11,7 +11,10 @@ In Claude Code:
 ```
 /plugin marketplace add NovemberFalls/bits-skills
 /plugin install bits@bits-skills
+/plugin install gamedev@bits-skills
 ```
+
+`bits` is for any codebase. `gamedev` is only for game projects; skip it otherwise.
 
 Needs Python 3.10 or newer on PATH (standard library only). On Windows, hooks run in Git
 Bash. For the JS/TS dead-code check, once per machine: `npm i -g knip`.
@@ -30,6 +33,12 @@ Bash. For the JS/TS dead-code check, once per machine: `npm i -g knip`.
 | `/bits:wiki` | Keeps an LLM-maintained wiki current, with a checker that compares page links against git | You |
 
 `orch` is on PATH in Claude's shell while the plugin is enabled.
+
+## Game development: the `gamedev` plugin
+
+`/gamedev:game-agents setup` gives a game project a standing team of AI agents (docs, QA, systems, design, world,
+art, audio and more) with a lead, work orders and hand-offs. Any engine. It also needs Git and Node 22.18+.
+Details: [gamedev/README.md](gamedev/README.md).
 
 ## What to expect
 

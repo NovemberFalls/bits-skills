@@ -425,6 +425,14 @@ def _check_plan(plan: dict, repo: str) -> tuple[list[tuple[str, str, str]], list
                         bad.append(("lanes", "worker %s runs %s work on the local lane" % (wid, rk),
                                     "local.json admits it only for %s; that list is set from measured results"
                                     % (", ".join(k for k, v in admit.items() if v) or "nothing")))
+                for n in wn:
+                    # Fail closed: critical work must SAY it is not sensitive; silence is not a no.
+                    if n.get("destructive") or n.get("sensitive") or (
+                            n.get("risk") == "critical" and n.get("sensitive") is not False):
+                        bad.append(("lanes", "worker %s puts node %s on the local lane without clearing it as not sensitive"
+                                    % (wid, n.get("id")),
+                                    "auth, money, concurrency, migrations and destructive work go to opus; for any other "
+                                    "critical node with a solid check, set \"sensitive\": false"))
             elif "critical" in risks and lane != "opus":
                 pinned = all(n.get("pinned") and not n.get("destructive") and not n.get("sensitive")
                              for n in wn if n.get("risk") == "critical")
@@ -621,8 +629,9 @@ def dispatch(run_id: str, wid: str, card: str = "", effort: str = "low", lane_re
     fallback = None
     if use == "local" and not delta:
         ok, why = local.available(local.config())
-        if not ok:                       # availability decides, not the plan: go where a failure would go
-            fallback, use = why, ladder.escalate("local")
+        if not ok:                       # availability decides, not the plan: an outage is not a failed attempt
+            risk = {n["id"]: n.get("risk") for n in st["plan"]["nodes"]}
+            fallback, use = why, "opus" if any(risk.get(x) == "critical" for x in w.get("nodes") or []) else "sonnet"
 
     if b not in [int(k) for k in st["baselines"]]:
         st["baselines"][str(b)] = scope.snapshot(st["cwd"])

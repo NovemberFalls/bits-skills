@@ -1,0 +1,11 @@
+{
+  "description": "Hand-off gate for standing game agents. Does nothing in a project without team/agents.json.",
+  "hooks": {
+    "SessionStart": [
+      { "matcher": "startup|clear", "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/handoff.mts\"", "timeout": 20 }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/handoff.mts\"", "timeout": 60 }] }
+    ]
+  }
+}
