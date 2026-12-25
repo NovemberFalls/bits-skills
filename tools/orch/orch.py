@@ -673,7 +673,7 @@ def dispatch(run_id: str, wid: str, card: str = "", effort: str = "low", lane_re
     if lane == "apply":
         out["apply"] = _apply(run_id, st, wid, w)
     elif use == "local":
-        out["local"] = {"run": "orch run-local %s" % wid}
+        out["local"] = {"run": local.config().get("runner") or "orch run-local %s" % wid}
     if fallback:
         out["fallback"] = "local unavailable (%s); dispatched on %s" % (fallback, use)
     if use in MODEL_LANES and lane != "apply":

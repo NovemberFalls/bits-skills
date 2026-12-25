@@ -20,6 +20,7 @@ Config: <ORCH_HOME>/local.json, every key optional:
     max_tokens    8192                  per call; the gateway clamps an absent one anyway
     temperature   0.2
     timeout_s     900                   per call
+    runner        unset                 what runs waiting workers when sessions hold no key; `orch dispatch` prints it
 """
 from __future__ import annotations
 
@@ -78,6 +79,7 @@ def disk_reader(root: str):
     return read
 READ_LINES = 300           # lines returned by one read_file unless the model asks for a range
 SEARCH_CAP = 80            # matching lines returned by one search
+DOWN_S = 600               # how long a runner's "model is down" note sends new dispatches to the fallback
 SKIP_DIRS = {".git", "node_modules", "target", "dist", "build", ".venv", "__pycache__", ".next"}
 CHECK_TAIL = 4_000
 
@@ -116,6 +118,12 @@ def _http(cfg: dict, method: str, path: str, body: dict | None = None, timeout: 
 
 def available(cfg: dict) -> tuple[bool, str]:
     """Is the configured model listed by the endpoint right now?"""
+    if cfg.get("runner") and not os.environ.get(cfg.get("key_env") or ""):
+        # This session has no key, so it cannot ask. A runner that found the model down says so in this file.
+        down = paths.home() / "local.down"
+        if down.is_file() and time.time() - down.stat().st_mtime < DOWN_S:
+            return False, down.read_text(encoding="utf-8")
+        return True, "not checked: the runner checks"
     try:
         data = _http(cfg, "GET", "/models", timeout=15).get("data") or []
     except (RuntimeError, OSError) as e:
